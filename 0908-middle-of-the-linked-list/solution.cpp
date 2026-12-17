@@ -13,11 +13,11 @@ public:
     ListNode* middleNode(ListNode* head) {
         ListNode*slow=head;
         ListNode*fast=head;
-        while(fast!=NULL && fast->next!=NULL){
+        while(fast->next!=NULL && fast->next->next!=NULL){
             slow=slow->next;
             fast=fast->next->next;
         }
-        return slow;
-        
+        if(fast->next==NULL)return slow;
+        return slow->next;
     }
 };
