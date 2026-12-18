@@ -9,19 +9,15 @@
 class Solution {
 public:
     ListNode *detectCycle(ListNode *head) {
-        ListNode* slow=head;
-        ListNode* fast=head;
-        while (fast!=NULL && fast->next!=NULL){
-            slow=slow->next;
-            fast=fast->next->next;
-            if (fast==slow){
-                slow=head;
-                while(slow!=fast){
-                    slow=slow->next;
-                    fast=fast->next;
-                }
-                return slow;
+        map<ListNode*,int> mpp;
+        ListNode*temp=head;
+        while(temp!=NULL){
+            auto it=mpp.find(temp);
+            if(it!=mpp.end()){
+                return it->first;
             }
+            mpp[temp]=1;
+            temp=temp->next;
         }
         return NULL;
         
