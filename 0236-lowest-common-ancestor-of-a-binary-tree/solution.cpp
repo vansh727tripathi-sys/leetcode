@@ -10,18 +10,16 @@
 class Solution {
 public:
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        if(root==NULL)return NULL;
-        if(root->val==p->val||root->val==q->val)return root;
-        TreeNode*leftlca=lowestCommonAncestor(root->left,p,q);
-        TreeNode*rightlca=lowestCommonAncestor(root->right,p,q);
-        if(leftlca!=NULL && rightlca!=NULL){
+        if(root==NULL || root==p || root==q){
             return root;
-        } 
-        if(leftlca!=NULL){
-            return leftlca;
-        }  
+        }
+        TreeNode*left=lowestCommonAncestor(root->left,p,q);
+        TreeNode*right=lowestCommonAncestor(root->right,p,q);
+
+        if(left==NULL)return right;
+        else if(right==NULL)return left;
         else{
-            return rightlca;
-        }     
+            return root;
+        }
     }
 };
